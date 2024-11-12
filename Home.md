@@ -87,5 +87,17 @@ export default Home;
 ```
 
 ## Components & Props
+> 단순한 <Button /> 컴포넌트 예시
+* components 폴더 내 Button.jsx 파일 생성
 
+```jsx
+const Button = () => {
+  return (
+    <button type="button">버튼</button>
+  )
+};
 
+export default Button;
+```
+* Home.jsx에서 다음과 같이 버튼 컴포넌트 렌더링
+> * 버튼 컴포넌트 내 btntext는 컴포넌트의 props 속성으로 받게 된다.
