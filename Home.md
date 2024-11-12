@@ -34,7 +34,7 @@ npm i react-router-dom
 ***
 * routes 폴더 내 Home.jsx, Subpage.jsx 파일 생성
 
-```
+```jsx
 const Home = () => {
   return <>Home</>
 };
