@@ -67,7 +67,7 @@ function App() {
 export default App
 
 ```
-* <Link />를 이용하여 페이지 이동을 할 수 있음
+* `<Link />`를 이용하여 페이지 이동을 할 수 있음
 
 ```jsx
 import { Link } from "react-router-dom";
