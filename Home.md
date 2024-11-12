@@ -100,4 +100,74 @@ const Button = () => {
 export default Button;
 ```
 * Home.jsx에서 다음과 같이 버튼 컴포넌트 렌더링
-> * 버튼 컴포넌트 내 btntext는 컴포넌트의 props 속성으로 받게 된다.
+ * 버튼 컴포넌트 내 btntext는 컴포넌트의 props 속성으로 받게 된다.
+
+```jsx
+import { Link } from "react-router-dom";
+import Button from "../components/Button";
+
+const Home = () => {
+    return (
+        <>
+            <main>
+                <h1>React Simte</h1>
+                <Button btntext={"시작"} />
+            </main>
+        </>
+    );
+};
+
+export default Home;
+```
+* Button.jsx를 다음과 같이 쓰고 console.log(props)를 찍으면 콘솔에 {btntext: '시작'} 이 뜨는 걸 볼 수 있다.
+
+```jsx
+const Button = (props) => {
+  console.log(props);
+
+  return (
+    <button type="button">버튼</button>
+  )
+};
+
+export default Button;
+```
+* 다음과 같이 btntext 속성을 렌더링 하면 됨
+
+```jsx
+const Button = (props) => {
+  const { btntext } = props;
+
+  return (
+    <button type="button">{btntext}</button>
+  )
+};
+
+export default Button;
+```
+또는 다음과 같이 쓸 수도 있음
+
+```jsx
+const Button = ({ btntext }) => {
+  return (
+    <button type="button">{btntext}</button>
+  )
+};
+
+export default Button;
+```
+* import PropTypes from "prop-types"를 임포트 하지 않으면 오류가 발생하게 된다. 임포트 후 다음과 같이 작성한다.
+
+```jsx
+import PropTypes from "prop-types";
+
+const Button = ({ btntext }) => { 
+  //...
+}
+
+Button.propTypes = {
+    btntext: PropTypes.string.isRequired,
+}
+
+export default Button;
+```
